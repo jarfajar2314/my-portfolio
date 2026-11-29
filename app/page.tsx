@@ -26,7 +26,7 @@ export default async function Home() {
       <HeroShell>
         <div>
           <div className="max-w-3xl">
-            <p className="font-mono text-xs uppercase tracking-widest text-accent animate-fade-in-up">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-accent sm:text-xs sm:tracking-widest animate-fade-in-up">
               {profile.role}
             </p>
 

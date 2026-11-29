@@ -1,5 +1,10 @@
 export type ProjectType = "industrial" | "personal";
 
+export interface ProjectGalleryItem {
+  src: string;
+  caption: string;
+}
+
 export interface ProjectItem {
   slug: string;
   title: string;
@@ -9,6 +14,7 @@ export interface ProjectItem {
   year: string;
   featured: boolean;
   imageSrc?: string;
+  gallery?: ProjectGalleryItem[];
   role: string;
   stack: string[];
   repoUrl?: string;
@@ -24,32 +30,64 @@ export interface ProjectItem {
 export const projects: ProjectItem[] = [
   {
     slug: "maintenance-workspace",
-    title: "Maintenance Activity Workspace Record",
+    title: "MaintLog — Maintenance Activity Workspace Record",
     tagline:
-      "Full-stack enterprise workspace for industrial maintenance activity tracking, relational record management, and production operations.",
+      "Full-stack enterprise workspace for industrial maintenance activity tracking, reliability analytics, budget & contract control, and multi-stage approvals.",
     category: "Energy & Industrial",
     type: "industrial",
     year: "2024",
     featured: true,
-    imageSrc: "/images/maintenance-work.png",
+    imageSrc: "/images/projects/maintlog/01_executive_overview.png",
+    gallery: [
+      {
+        src: "/images/projects/maintlog/01_executive_overview.png",
+        caption:
+          "Executive Overview — Plant maintenance KPIs, work-order completion trends, and operational status",
+      },
+      {
+        src: "/images/projects/maintlog/02_maintenance_activity.png",
+        caption:
+          "Maintenance Activity Log — Filterable equipment records, task states, and technician assignments",
+      },
+      {
+        src: "/images/projects/maintlog/03_reliability_lpo.png",
+        caption:
+          "Reliability & LPO Analytics — Downtime breakdown, asset availability, and loss production opportunity tracking",
+      },
+      {
+        src: "/images/projects/maintlog/04_budget_contracts.png",
+        caption:
+          "Budget & Contracts — Maintenance cost realization, vendor contracts, and spend tracking",
+      },
+      {
+        src: "/images/projects/maintlog/06_workflow_approvals.png",
+        caption:
+          "Workflow Approvals — Multi-stage sign-off queue for planners, engineers, and supervisors",
+      },
+      {
+        src: "/images/projects/maintlog/08_activity_detail_modal.png",
+        caption:
+          "Activity Detail Modal — Full revision history, equipment metadata, and structured audit trail",
+      },
+    ],
     role: "Full-Stack Engineer",
     stack: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Docker"],
     ndaNote:
       "Operational data and plant screens are anonymized under client NDA.",
     summary:
-      "An end-to-end maintenance activity workspace built for energy-sector operations, unifying equipment activity logs, work-order states, and production server workflows in one web platform.",
+      "An end-to-end maintenance activity workspace built for energy-sector operations, unifying equipment activity logs, reliability/LPO reporting, budget & contract oversight, and approval workflows in one web platform.",
     problem:
       "Field and plant maintenance records were tracked across disconnected spreadsheets and manual handoffs, making historical lookups slow and audit preparation error-prone.",
     architecture: [
       "Full-stack web architecture separating transactional maintenance records from reporting queries.",
-      "Normalized PostgreSQL relational schema capturing equipment histories, maintenance schedules, and activity sign-offs.",
+      "Normalized PostgreSQL relational schema capturing equipment histories, maintenance schedules, budget items, and activity sign-offs.",
       "Role-based access control distinguishing planners, technicians, and supervisors.",
       "Containerized production server deployment with reproducible configuration and backup routines.",
     ],
     highlights: [
       "Engineered full-stack web architecture, relational database schema, and production server deployment end to end.",
-      "Built structured activity tracking with clear state transitions and auditable revision history.",
-      "Optimized table search and filtering for high-volume industrial maintenance logs.",
+      "Built structured activity tracking with clear state transitions, multi-stage approvals, and auditable revision history.",
+      "Optimized table search, filtering, and reliability/LPO summaries for high-volume industrial maintenance logs.",
     ],
     impact: [
       "Consolidated fragmented maintenance logs into a single auditable web workspace.",
@@ -59,58 +97,123 @@ export const projects: ProjectItem[] = [
   },
   {
     slug: "company-dashboard",
-    title: "Company Operations Dashboard",
+    title: "HRFlow — HRIS & Workforce Management Platform",
     tagline:
-      "Full-stack supervisory dashboard covering database schema design, application engineering, and production deployment.",
-    category: "Enterprise Platform",
+      "Full-stack HRIS and workforce operations platform covering WFO/WFA/On-Site attendance, leave & overtime requests, capacity heatmaps, payroll recap, and multi-step approvals.",
+    category: "Enterprise Platform · HRIS",
     type: "industrial",
     year: "2024",
     featured: true,
-    imageSrc: "/images/company-dashboard-work.jpg",
+    imageSrc: "/images/projects/hrflow/01_hr_overview.png",
+    gallery: [
+      {
+        src: "/images/projects/hrflow/01_hr_overview.png",
+        caption:
+          "HR Overview — Real-time headcount, attendance health, and pending workforce actions",
+      },
+      {
+        src: "/images/projects/hrflow/02_attendance_shifts.png",
+        caption:
+          "Attendance & Shifts — Daily WFO, WFA, and On-Site presence tracking with shift schedules",
+      },
+      {
+        src: "/images/projects/hrflow/03_leave_overtime_trips.png",
+        caption:
+          "Leave, Overtime & Business Trips — Centralized employee request tracking and policy balances",
+      },
+      {
+        src: "/images/projects/hrflow/04_capacity_heatmap.png",
+        caption:
+          "Capacity Heatmap — Team utilization matrix highlighting workload distribution and coverage gaps",
+      },
+      {
+        src: "/images/projects/hrflow/05_payroll_cost_recap.png",
+        caption:
+          "Payroll & Cost Recap — Monthly attendance-linked payroll summary and departmental cost breakdown",
+      },
+      {
+        src: "/images/projects/hrflow/07_approval_inbox.png",
+        caption:
+          "Approval Inbox — Multi-step approval workflow for managers and HR reviewers",
+      },
+    ],
     role: "Full-Stack Engineer",
     stack: ["React", "Next.js", "TypeScript", "PostgreSQL", "Docker"],
     ndaNote:
-      "Internal metrics and tenant configurations are anonymized.",
+      "Employee records and internal workforce metrics are anonymized.",
     summary:
-      "A supervisory enterprise dashboard engineered for internal and industrial operations, combining real-time operational visibility, structured reporting, and clean multi-role navigation.",
+      "A full-stack HRIS and workforce management platform engineered for distributed engineering and field teams, unifying daily WFO/WFA/On-Site attendance, leave, overtime, and business trip tracking with capacity heatmaps, payroll cost recaps, and multi-step approval workflows.",
     problem:
-      "Operational leaders needed a single supervisory view across distributed workflows and datasets instead of checking separate internal spreadsheets and point tools.",
+      "HR teams and project leads were reconciling hybrid office, remote, and on-site attendance logs, leave/overtime forms, and payroll adjustments across disconnected spreadsheets and chat threads.",
     architecture: [
-      "Structured relational database schema designed for fast KPI aggregation and historical comparisons.",
-      "Full-stack TypeScript frontend and API layer with role-aware views and responsive layouts.",
+      "Normalized PostgreSQL schema modeling employee profiles, shift rosters, daily attendance modes (WFO/WFA/On-Site), leave/overtime ledgers, and payroll recap snapshots.",
+      "Full-stack TypeScript frontend and API layer with role-aware views for employees, managers, HR admins, and finance reviewers.",
+      "Deterministic multi-step approval engine routing leave, overtime, and business trip requests through supervisor and HR gates with full audit trails.",
       "Containerized release workflow for predictable staging and production deployments.",
     ],
     highlights: [
-      "Owned database schema design, full-stack application development, and production deployment.",
-      "Built responsive summary views and drill-down tables tailored for both desktop and mobile inspection.",
-      "Established clean API boundaries to support future module expansion.",
+      "Owned database schema design, full-stack application engineering, and production deployment end to end.",
+      "Built WFO/WFA/On-Site attendance tracking, shift rosters, and an interactive team capacity heatmap for resource planning.",
+      "Implemented leave, overtime, and business trip workflows backed by a unified multi-step approval inbox and automated payroll cost recap.",
     ],
     impact: [
-      "Unified operational status and KPI monitoring into one supervisory web application.",
-      "Reduced manual report compilation across internal teams.",
-      "Provided a maintainable full-stack baseline for ongoing company tooling.",
+      "Unified attendance, workforce scheduling, and HR approval flows into a single web platform.",
+      "Cut monthly payroll and overtime reconciliation effort by replacing manual spreadsheet rollups.",
+      "Gave leadership real-time visibility into team capacity, site assignments, and workforce costs.",
     ],
   },
   {
     slug: "leak-detection-system",
-    title: "Leak Detection System (LDS)",
+    title: "FlowWatch — Pipeline Leak Detection System",
     tagline:
-      "Real-time pipeline monitoring interface and relational telemetry storage for energy-sector operations.",
+      "Real-time pipeline monitoring command center, ML-assisted anomaly detection, and relational telemetry storage for energy-sector operations.",
     category: "Energy · Industrial IoT",
     type: "industrial",
     year: "2024",
     featured: true,
-    imageSrc: "/images/leak-work.png",
+    imageSrc: "/images/projects/flowwatch/01_command_center.png",
+    gallery: [
+      {
+        src: "/images/projects/flowwatch/01_command_center.png",
+        caption:
+          "Command Center — 24/7 control-room dashboard surfacing live pipeline health and active alerts",
+      },
+      {
+        src: "/images/projects/flowwatch/02_pipeline_overview.png",
+        caption:
+          "Pipeline Overview — Segment-level flow, pressure, and sensor status across the distribution network",
+      },
+      {
+        src: "/images/projects/flowwatch/03_telemetry_charts.png",
+        caption:
+          "Telemetry Charts — Multi-sensor time-series trends for pressure drops and flow-rate anomalies",
+      },
+      {
+        src: "/images/projects/flowwatch/04_leak_verification.png",
+        caption:
+          "Leak Verification — Operator triage workflow for validating suspected leak events against sensor baselines",
+      },
+      {
+        src: "/images/projects/flowwatch/07_ml_detection.png",
+        caption:
+          "ML Anomaly Detection — Model confidence scoring and automated drift/leak classification",
+      },
+      {
+        src: "/images/projects/flowwatch/08_incident_report_modal.png",
+        caption:
+          "Incident Report Modal — Structured post-incident summary and exportable engineering log",
+      },
+    ],
     role: "Frontend & Database Engineer",
     stack: ["React", "TypeScript", "PostgreSQL", "SQL Server", "SCADA Integration"],
     ndaNote:
       "Pipeline coordinates and live sensor values are anonymized under NDA.",
     summary:
-      "A high-contrast monitoring interface and structured telemetry database built for energy pipeline leak detection, surfacing pressure anomalies and segment alerts in real time.",
+      "A high-contrast monitoring command center and structured telemetry database built for energy pipeline leak detection, surfacing pressure anomalies, ML-assisted alerts, and guided leak verification workflows in real time.",
     problem:
       "Control-room operators monitoring distributed gas and oil pipelines needed a clear, low-fatigue interface capable of surfacing pressure drops and leak alerts rapidly.",
     architecture: [
-      "Structured relational tables storing pipeline telemetry snapshots, alarm states, and incident logs.",
+      "Structured relational tables storing pipeline telemetry snapshots, alarm states, verification decisions, and incident logs.",
       "Dark-first control-room frontend engineered for 24/7 legibility and rapid visual triage.",
       "Production deployment integrated cleanly with upstream SCADA/telemetry sources.",
     ],

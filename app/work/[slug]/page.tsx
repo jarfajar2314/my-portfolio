@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { getProjectBySlug, projects } from "@/data/projects";
 import ScrollReveal from "@/components/ScrollReveal";
+import ProjectGallery from "@/components/ProjectGallery";
 
 interface CaseStudyPageProps {
   params: Promise<{ slug: string }>;
@@ -124,32 +125,41 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           )}
         </header>
 
-        {/* Hero Visual */}
-        <div className="mt-8 overflow-hidden rounded-2xl border border-line bg-surface-subtle">
-          {project.imageSrc ? (
-            <div className="relative aspect-[16/10] w-full">
-              <Image
-                src={project.imageSrc}
-                alt={`${project.title} overview`}
-                fill
-                priority
-                sizes="(max-width: 896px) 100vw, 896px"
-                className="object-cover"
-              />
+        {/* Hero Visual / Interactive Gallery */}
+        <div className="mt-8">
+          {project.gallery && project.gallery.length > 0 ? (
+            <ProjectGallery
+              items={project.gallery}
+              projectTitle={project.title}
+            />
+          ) : project.imageSrc ? (
+            <div className="overflow-hidden rounded-2xl border border-line bg-surface-subtle">
+              <div className="relative aspect-video w-full">
+                <Image
+                  src={project.imageSrc}
+                  alt={`${project.title} overview`}
+                  fill
+                  priority
+                  sizes="(max-width: 896px) 100vw, 896px"
+                  className="object-cover object-top"
+                />
+              </div>
             </div>
           ) : (
-            <div className="flex items-center justify-between p-8 md:p-10">
-              <div className="flex items-center gap-4">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-line bg-surface text-accent">
-                  <Terminal className="h-6 w-6" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="font-mono text-sm font-semibold text-ink">
-                    {project.title}
-                  </p>
-                  <p className="font-mono text-xs text-ink-muted">
-                    Open-source repository · {project.stack.join(" · ")}
-                  </p>
+            <div className="overflow-hidden rounded-2xl border border-line bg-surface-subtle">
+              <div className="flex items-center justify-between p-8 md:p-10">
+                <div className="flex items-center gap-4">
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-line bg-surface text-accent">
+                    <Terminal className="h-6 w-6" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="font-mono text-sm font-semibold text-ink">
+                      {project.title}
+                    </p>
+                    <p className="font-mono text-xs text-ink-muted">
+                      Open-source repository · {project.stack.join(" · ")}
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>

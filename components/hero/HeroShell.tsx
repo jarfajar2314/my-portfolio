@@ -22,7 +22,7 @@ export default function HeroShell({ children }: { children: React.ReactNode }) {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_80%_at_20%_50%,var(--bg)_30%,transparent_100%)]"
       />
       <CustomCursor hostRef={ref} />
-      <div className="relative mx-auto w-full max-w-5xl px-5 py-12 sm:py-16 md:px-8 md:py-20">{children}</div>
+      <div className="relative mx-auto w-full max-w-5xl px-5 pt-8 pb-12 sm:py-16 md:px-8 md:py-20">{children}</div>
     </section>
   );
 }

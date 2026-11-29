@@ -21,15 +21,15 @@ export default function ProjectCard({
         className="group relative z-10 flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-all duration-300 hover:border-line-strong hover:-translate-y-0.5"
       >
       {/* Visual header */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-line bg-surface-subtle">
+      <div className="relative aspect-video w-full overflow-hidden border-b border-line bg-surface-subtle">
         {project.imageSrc ? (
           <Image
             src={project.imageSrc}
             alt={`${project.title} preview`}
             fill
             priority={priority}
-            sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 512px"
+            className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
           />
         ) : (
           <div className="flex h-full w-full flex-col justify-between p-6">
