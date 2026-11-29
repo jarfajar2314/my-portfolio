@@ -1,78 +1,57 @@
-# Fajar Yusuf Portfolio
+# Fajar Yusuf — Portfolio
 
-A premium, minimalist professional portfolio showcasing systems engineering scale, security, and precision simplicity. Designed for enterprise clients, technical recruiters, and industrial automation firms.
+Editorial-minimalist portfolio for a Software, Full-Stack & Systems Engineer, built with Next.js App Router, React 19, Tailwind CSS v4, and TypeScript.
 
----
+## Stack
 
-## 🚀 Core Capabilities & Brand Identity
+- **Framework:** Next.js 16 (App Router, ISR)
+- **Styling:** Tailwind CSS v4 with light/dark mode (`next-themes`)
+- **Typography:** Plus Jakarta Sans, Inter, JetBrains Mono (`next/font/google`)
+- **Icons:** `lucide-react`
 
-- **Brand Voice:** Serene Precision
-- **Tagline:** "Scale. Secure. Simplify."
-- **Aesthetic:** Clean, outcome-oriented minimalism with warm neutrals (`#FCF8FF`) and sharp indigo accents (`#4F46E5`).
-- **Focus Areas:** High-performance digital ecosystems, real-time telemetry pipelines, secure Kubernetes architectures, and industrial PLC hardware bridging.
+## Structure
 
----
-
-## 🛠 Tech Stack
-
-- **Frontend Framework:** Next.js (React 19, TypeScript, App Router)
-- **Styling Engine:** Tailwind CSS v4
-- **Typography:** Plus Jakarta Sans (Display/Titles) and Inter (UI/Body)
-- **Interactive Elements:** Native `IntersectionObserver` scroll reveals, floating CSS glassmorphisms, and fluid cubic-bezier hover states.
-
----
-
-## 📁 Repository Structure
-
-```
-├── app/
-│   ├── globals.css         # Tailwind v4 directives, custom theme variables, and keyframes
-│   ├── layout.tsx          # Font loads, page wrapper structure, and shared Navbar/Footer
-│   └── page.tsx            # Home page (Hero, Selected Projects Bento Grid, Services CTA)
-├── components/
-│   ├── Navbar.tsx          # Responsive navigation header with active-link styling
-│   ├── Footer.tsx          # Simple, semantic page footer
-│   ├── ProjectCard.tsx     # Bento-ready dynamic card with interactive scale/micro-animations
-│   └── ScrollReveal.tsx    # Client scroll trigger intersection wrapper
+```text
+app/
+  layout.tsx             # Fonts, ThemeProvider, SEO metadata, Navbar & Footer
+  globals.css            # Light/dark design tokens & Tailwind v4 theme
+  page.tsx               # Home (Hero, About & Stack, Experience, Selected Work, Open Source, Contact)
+  work/page.tsx          # Filterable project archive
+  work/[slug]/page.tsx   # Static-generated technical case studies
+  sitemap.ts             # Dynamic XML sitemap
+  robots.ts              # Robots policy
+  not-found.tsx          # Custom 404 page
+components/              # Reusable UI components
+data/                    # Single source of truth for profile, experience, skills, projects, open source
+lib/github.ts            # GitHub repo metadata fetcher with ISR & static fallback
+public/
+  images/                # Project previews
+  resume.pdf             # Drop your latest CV PDF here
 ```
 
----
+## Getting Started
 
-## ⚙️ Getting Started
+```bash
+npm install
+npm run dev
+```
 
-### Prerequisites
+Open `http://localhost:3000`.
 
-Ensure you have Node.js (v20+) installed.
+## Environment Variables (Optional)
 
-### Development
+- `NEXT_PUBLIC_SITE_URL`: Canonical production URL (used in OpenGraph, `sitemap.ts`, `robots.ts`).
+- `GITHUB_TOKEN`: Personal access token to avoid GitHub API rate limits during ISR fetches (falls back to static metadata if unset).
+- `ALLOWED_DEV_ORIGINS`: Comma-separated origins for Next.js dev mode.
 
-1. Install package dependencies:
-
-    ```bash
-    npm install
-    ```
-
-2. Run the local development server:
-
-    ```bash
-    npm run dev
-    ```
-
-3. Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-### Type Check
-
-Verify TypeScript compilation safety:
+## Verification
 
 ```bash
 npx tsc --noEmit
-```
-
-### Production Build
-
-Compile the production-ready build:
-
-```bash
+npm run lint
 npm run build
 ```
 
+## Deployment
+
+Designed for **Vercel** (native support for App Router and ISR). Place your latest CV at `public/resume.pdf` before deploying so all Resume links resolve directly.
