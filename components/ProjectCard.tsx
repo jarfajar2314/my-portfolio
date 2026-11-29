@@ -1,97 +1,91 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight, Terminal } from "lucide-react";
+import type { ProjectItem } from "@/data/projects";
+import SpotlightCard from "@/components/SpotlightCard";
 
 interface ProjectCardProps {
-  title: string;
-  description: string;
-  category: string;
-  year?: string;
-  imageSrc: string;
-  link: string;
-  colSpan?: string;
-  aspectRatio?: string;
-  isLarge?: boolean;
+  project: ProjectItem;
+  priority?: boolean;
 }
 
 export default function ProjectCard({
-  title,
-  description,
-  category,
-  year,
-  imageSrc,
-  link,
-  colSpan = "md:col-span-4",
-  aspectRatio = "aspect-video",
-  isLarge = false,
+  project,
+  priority = false,
 }: ProjectCardProps) {
-  if (isLarge) {
-    return (
-      <div className={`${colSpan} group cursor-pointer`}>
-        <div className="bg-surface-container-lowest rounded-3xl overflow-hidden soft-shadow transition-all duration-500 hover:soft-shadow-lg hover-lift h-full border border-on-surface/5 flex flex-col justify-between">
-          <div className="h-[400px] relative overflow-hidden bg-surface-container">
-            <Image
-              src={imageSrc}
-              alt={title}
-              fill
-              priority
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-            <div className="absolute top-6 left-6 flex gap-2 z-10">
-              <span className="bg-surface-container-lowest/80 backdrop-blur px-4 py-1.5 rounded-full text-[12px] font-bold uppercase tracking-wider text-primary">
-                Architecture
-              </span>
-              <span className="bg-primary-container text-on-primary px-4 py-1.5 rounded-full text-[12px] font-bold uppercase tracking-wider">
-                {category}
-              </span>
-            </div>
-          </div>
-          <div className="p-10">
-            <h3 className="font-headline-sm text-headline-sm mb-4">{title}</h3>
-            <p className="font-body-md text-body-md text-on-surface-variant mb-8 max-w-lg">
-              {description}
-            </p>
-            <div className="flex items-center gap-2 text-primary font-label-md text-label-md group/link">
-              View Case Study
-              <span className="material-symbols-outlined transition-transform duration-300 group-hover/link:translate-x-2">
-                arrow_forward
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div className={`${colSpan} group flex flex-col gap-4`}>
-      <div className={`relative overflow-hidden rounded-3xl soft-shadow ${aspectRatio} bg-surface-container`}>
-        <Image
-          src={imageSrc}
-          alt={title}
-          fill
-          className="object-cover transition-transform duration-700 group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-        <div className="absolute bottom-6 right-6 translate-y-12 group-hover:translate-y-0 transition-transform duration-500 z-10">
-          <Link
-            className="bg-surface text-primary w-12 h-12 rounded-full flex items-center justify-center soft-shadow group/btn hover:scale-110 transition-transform duration-300"
-            href={link}
-          >
-            <span className="material-symbols-outlined transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5">arrow_outward</span>
-          </Link>
+    <SpotlightCard className="h-full rounded-2xl">
+      <Link
+        href={`/work/${project.slug}`}
+        className="group relative z-10 flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-all duration-300 hover:border-line-strong hover:-translate-y-0.5"
+      >
+      {/* Visual header */}
+      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-line bg-surface-subtle">
+        {project.imageSrc ? (
+          <Image
+            src={project.imageSrc}
+            alt={`${project.title} preview`}
+            fill
+            priority={priority}
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        ) : (
+          <div className="flex h-full w-full flex-col justify-between p-6">
+            <div className="flex items-center justify-between">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-accent">
+                <Terminal className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <span className="font-mono text-xs text-ink-subtle">
+                open-source
+              </span>
+            </div>
+            <div>
+              <p className="font-mono text-sm font-semibold text-ink">
+                {project.title}
+              </p>
+              <p className="mt-1 font-mono text-xs text-ink-muted">
+                {project.stack.slice(0, 3).join(" · ")}
+              </p>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Content */}
+      <div className="flex flex-1 flex-col p-6">
+        <div className="flex items-center justify-between gap-2 font-mono text-xs text-ink-subtle">
+          <span>{project.category}</span>
+          <span>{project.year}</span>
+        </div>
+
+        <div className="mt-2 flex items-start justify-between gap-3">
+          <h3 className="font-display text-lg font-bold tracking-tight text-ink transition-colors group-hover:text-accent">
+            {project.title}
+          </h3>
+          <ArrowUpRight
+            className="mt-1 h-4 w-4 shrink-0 text-ink-subtle transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+            aria-hidden="true"
+          />
+        </div>
+
+        <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+          {project.tagline}
+        </p>
+
+        <div className="mt-auto flex flex-wrap gap-1.5 pt-5">
+          {project.stack.slice(0, 4).map((tech) => (
+            <span
+              key={tech}
+              className="rounded-md border border-line bg-surface-subtle px-2 py-0.5 font-mono text-[11px] text-ink-muted"
+            >
+              {tech}
+            </span>
+          ))}
         </div>
       </div>
-      <div className="px-2">
-        <div className="flex items-center gap-2 mb-1">
-          {year && <span className="font-label-md text-label-md text-on-surface-variant/60">{year}</span>}
-          {year && <span className="w-1 h-1 bg-primary/20 rounded-full"></span>}
-          <span className="font-label-md text-label-md text-primary">{category}</span>
-        </div>
-        <h3 className="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-          {title}
-        </h3>
-      </div>
-    </div>
+    </Link>
+    </SpotlightCard>
   );
 }

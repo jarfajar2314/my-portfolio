@@ -1,56 +1,35 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+/**
+ * ScrollReveal — section transition: content rises, sharpens and fades in once
+ * when it enters the viewport (Motion whileInView). No effect under reduced motion.
+ * Used to wrap the content of every section on /, /work and /work/[slug].
+ */
+import React from "react";
+import { motion, useReducedMotion } from "motion/react";
 
 interface ScrollRevealProps {
   children: React.ReactNode;
   className?: string;
-  animationClass?: string;
-  delayClass?: string;
-  threshold?: number;
 }
 
 export default function ScrollReveal({
   children,
   className = "",
-  animationClass = "animate-fade-in-up",
-  delayClass = "",
-  threshold = 0.1,
 }: ScrollRevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
+  const reduced = useReducedMotion();
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold }
-    );
-
-    const currentRef = ref.current;
-    if (currentRef) {
-      observer.observe(currentRef);
-    }
-
-    return () => {
-      if (currentRef) {
-        observer.unobserve(currentRef);
-      }
-    };
-  }, [threshold]);
+  if (reduced) return <div className={className}>{children}</div>;
 
   return (
-    <div
-      ref={ref}
-      className={`${className} ${
-        isVisible ? `${animationClass} ${delayClass}` : "opacity-0"
-      }`}
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y: 32, filter: "blur(4px)" }}
+      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
-    </div>
+    </motion.div>
   );
 }
