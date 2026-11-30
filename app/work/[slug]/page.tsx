@@ -131,17 +131,27 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             <ProjectGallery
               items={project.gallery}
               projectTitle={project.title}
+              imageFit={project.imageFit}
             />
           ) : project.imageSrc ? (
-            <div className="overflow-hidden rounded-2xl border border-line bg-surface-subtle">
+            <div
+              className={`overflow-hidden rounded-2xl border border-line ${
+                project.imageFit === "contain" ? "bg-[#1b1c20]" : "bg-surface-subtle"
+              }`}
+            >
               <div className="relative aspect-video w-full">
                 <Image
                   src={project.imageSrc}
                   alt={`${project.title} overview`}
                   fill
                   priority
+                  unoptimized={project.imageSrc.endsWith(".gif")}
                   sizes="(max-width: 896px) 100vw, 896px"
-                  className="object-cover object-top"
+                  className={
+                    project.imageFit === "contain"
+                      ? "object-contain object-center p-2"
+                      : "object-cover object-top"
+                  }
                 />
               </div>
             </div>

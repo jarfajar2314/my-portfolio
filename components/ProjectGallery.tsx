@@ -8,15 +8,18 @@ import type { ProjectGalleryItem } from "@/data/projects";
 interface ProjectGalleryProps {
   items: ProjectGalleryItem[];
   projectTitle: string;
+  imageFit?: "cover" | "contain";
 }
 
 export default function ProjectGallery({
   items,
   projectTitle,
+  imageFit = "cover",
 }: ProjectGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
+  const isContain = imageFit === "contain";
   const total = items.length;
   const activeItem = items[activeIndex] ?? items[0];
 
@@ -63,7 +66,11 @@ export default function ProjectGallery({
     <div className="space-y-3">
       {/* Main Preview */}
       <div className="overflow-hidden rounded-2xl border border-line bg-surface">
-        <div className="group relative aspect-video w-full overflow-hidden bg-surface-subtle">
+        <div
+          className={`group relative aspect-video w-full overflow-hidden ${
+            isContain ? "bg-[#1b1c20]" : "bg-surface-subtle"
+          }`}
+        >
           <button
             type="button"
             onClick={() => setLightboxOpen(true)}
@@ -76,8 +83,13 @@ export default function ProjectGallery({
               alt={`${projectTitle} — ${activeItem.caption}`}
               fill
               priority={activeIndex === 0}
+              unoptimized={activeItem.src.endsWith(".gif")}
               sizes="(max-width: 896px) 100vw, 896px"
-              className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.01]"
+              className={`transition-transform duration-300 group-hover:scale-[1.01] ${
+                isContain
+                  ? "object-contain object-center p-2"
+                  : "object-cover object-top"
+              }`}
             />
             <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-black/70 px-2.5 py-1.5 font-mono text-[11px] text-white opacity-90 backdrop-blur-sm transition-opacity group-hover:opacity-100">
               <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -145,7 +157,9 @@ export default function ProjectGallery({
                 aria-selected={isActive}
                 aria-label={`View screenshot ${index + 1}: ${item.caption}`}
                 onClick={() => setActiveIndex(index)}
-                className={`group relative aspect-video overflow-hidden rounded-lg border bg-surface-subtle transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                className={`group relative aspect-video overflow-hidden rounded-lg border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                  isContain ? "bg-[#1b1c20]" : "bg-surface-subtle"
+                } ${
                   isActive
                     ? "border-accent ring-2 ring-accent/25"
                     : "border-line opacity-70 hover:border-line-strong hover:opacity-100"
@@ -155,8 +169,13 @@ export default function ProjectGallery({
                   src={item.src}
                   alt={item.caption}
                   fill
+                  unoptimized={item.src.endsWith(".gif")}
                   sizes="(max-width: 640px) 33vw, 150px"
-                  className="object-cover object-top"
+                  className={
+                    isContain
+                      ? "object-contain object-center p-0.5"
+                      : "object-cover object-top"
+                  }
                 />
               </button>
             );
@@ -203,6 +222,7 @@ export default function ProjectGallery({
                 src={activeItem.src}
                 alt={`${projectTitle} — ${activeItem.caption}`}
                 fill
+                unoptimized={activeItem.src.endsWith(".gif")}
                 sizes="100vw"
                 className="object-contain"
               />

@@ -12,6 +12,17 @@ export interface OpenSourceRepo {
 export const openSourceRepos: OpenSourceRepo[] = [
   {
     owner: "jarfajar2314",
+    repo: "antigravity-agent-pet",
+    description:
+      "Event-driven Antigravity sidecar plugin and 2D Canvas visualizer tracking agent tools and concurrent subagents in real time.",
+    language: "JavaScript",
+    license: "MIT",
+    fallbackStars: 0,
+    url: "https://github.com/jarfajar2314/antigravity-agent-pet",
+    caseStudySlug: "antigravity-agent-pet",
+  },
+  {
+    owner: "jarfajar2314",
     repo: "ts-workflow-engine",
     description:
       "A lightweight, code-first, framework-agnostic workflow and approval engine for Node.js.",

@@ -14,6 +14,7 @@ export interface ProjectItem {
   year: string;
   featured: boolean;
   imageSrc?: string;
+  imageFit?: "cover" | "contain";
   gallery?: ProjectGalleryItem[];
   role: string;
   stack: string[];
@@ -262,6 +263,79 @@ export const projects: ProjectItem[] = [
     ],
   },
   {
+    slug: "antigravity-agent-pet",
+    title: "Agent Pet — AI Agent Sidecar Plugin & Canvas Visualizer",
+    tagline:
+      "Event-driven Antigravity sidecar plugin with a custom 2D pixel-art canvas visualizer that tracks main agent activity, tool executions, and multi-subagent lifecycles in real time.",
+    category: "Open Source · AI Tooling",
+    type: "personal",
+    year: "2026",
+    featured: true,
+    imageSrc: "/images/projects/agent-pet/01_room_demo.gif",
+    imageFit: "contain",
+    gallery: [
+      {
+        src: "/images/projects/agent-pet/01_room_demo.gif",
+        caption:
+          "Isometric Room View — Agents walk between the desk, bookshelf, globe, easel, and mail slot according to live tool executions",
+      },
+      {
+        src: "/images/projects/agent-pet/02_room_subagents.png",
+        caption:
+          "Multi-Subagent Side Pane — Main agent (gold marker) working alongside four concurrent subagents and a live tool feed",
+      },
+      {
+        src: "/images/projects/agent-pet/03_room_sidepane.png",
+        caption:
+          "Real-Time Tool Routing — Agent positioned at the globe station immediately following a search_web call",
+      },
+      {
+        src: "/images/projects/agent-pet/04_animations_grid.png",
+        caption:
+          "12-Scene Animation Matrix — Distinct visual states for thinking, editing, commands, search, reading, web, image generation, messaging, errors, and completion",
+      },
+      {
+        src: "/images/projects/agent-pet/05_subagent_list.png",
+        caption:
+          "Nested Subagent Tracker — Live hierarchical list grouping running and finished subagents up to three levels deep",
+      },
+      {
+        src: "/images/projects/agent-pet/06_classic_preview.gif",
+        caption:
+          "Classic Single-Agent Mode — Standalone browser demo harness showcasing state transitions without the full room",
+      },
+    ],
+    role: "Creator & Maintainer",
+    stack: [
+      "JavaScript",
+      "Node.js",
+      "HTML5 2D Canvas",
+      "Agent Hooks",
+      "Sidecar Architecture",
+      "MIT License",
+    ],
+    repoUrl: "https://github.com/jarfajar2314/antigravity-agent-pet",
+    summary:
+      "An unofficial Antigravity side pane plugin and real-time activity visualizer built on Node.js lifecycle hooks, file-backed state IPC, and a zero-dependency 2D Canvas pixel renderer supporting both isometric Room and Classic views.",
+    problem:
+      "Monitoring concurrent AI agent tool calls and nested subagent trees through raw text logs creates cognitive friction; needed a glanceable, low-overhead visual sidecar that surfaces live tool execution, idle/error states, and subagent concurrency without interfering with permission flows.",
+    architecture: [
+      "Event-driven pipeline (hooks.json → hooks/record.mjs → per-conversation state file → sidecars/pet/main.mjs → side pane webview).",
+      "Security-conscious hook selection using PreInvocation, PostToolUse, and Stop while deliberately excluding PreToolUse so permission decisions remain untouched.",
+      "Zero-framework HTML5 2D Canvas rendering engine (pet.js and room.js) mapping tool categories to isometric room stations and animating up to 4 concurrent subagents with a 3-level nested activity list (up to 12 rows).",
+      "Standalone browser demo harness (?demo=, ?scene=, &view=, &lang=id) and automated node --test suite across 7 modules.",
+    ],
+    highlights: [
+      "Built custom pixel-art state machine and isometric room simulation reacting to file edits, shell commands, search, web browsing, image generation, messaging, long-think states, and tool errors.",
+      "Benchmarked idle CPU overhead (2.6% closed vs 12.1% Classic vs 13.9% Room) and documented explicit runtime limits and internal-API trade-offs transparently.",
+      "Shipped bilingual EN | ID UI, optional completion chime, per-tool activity details, and automated Pillow-based GIF preview generation across v0.1.0–v0.3.0 releases.",
+    ],
+    impact: [
+      "Turns opaque multi-agent execution and nested subagent hierarchies into an immediately legible visual sidecar.",
+      "Demonstrates event-driven plugin architecture, custom 2D graphics engineering, and disciplined testing/documentation without third-party UI frameworks.",
+    ],
+  },
+  {
     slug: "ts-workflow-engine",
     title: "ts-workflow-engine",
     tagline:
@@ -269,7 +343,7 @@ export const projects: ProjectItem[] = [
     category: "Open Source · Library",
     type: "personal",
     year: "2025",
-    featured: true,
+    featured: false,
     role: "Creator & Maintainer",
     stack: ["TypeScript", "Node.js", "State Machines", "MIT License"],
     repoUrl: "https://github.com/jarfajar2314/ts-workflow-engine",

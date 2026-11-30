@@ -280,7 +280,7 @@ export default async function Home() {
                   Open Source
                 </p>
                 <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-                  Libraries & Templates
+                  Plugins, Libraries & Templates
                 </h2>
               </div>
               <a
