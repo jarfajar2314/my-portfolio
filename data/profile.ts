@@ -4,7 +4,7 @@ export const profile = {
   role: "Software Engineer · Full-Stack & Systems",
   headline: "Engineering reliable systems from industrial telemetry to modern web.",
   subheadline:
-    "Software Engineer delivering end-to-end enterprise web applications, interactive dashboards, ETL pipelines, and MCP-powered developer tooling for energy, government, and industrial organizations.",
+    "I build enterprise web apps, dashboards, and data pipelines for energy, government, and industrial clients.",
   location: "Bandung, Indonesia (UTC+7)",
   email: "mfajaryusuff@gmail.com",
   resumeUrl: "/resume.pdf",

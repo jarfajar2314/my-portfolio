@@ -118,7 +118,7 @@ export default function FieldCanvas() {
             oy += ((gy - r.y) / rd) * ring * 16;
           }
           const hot = fall > 0.18;
-          ctx.globalAlpha = hot ? 0.55 + fall * 0.4 : 0.32;
+          ctx.globalAlpha = hot ? 0.55 + fall * 0.4 : w < 640 ? 0.16 : 0.32;
           ctx.fillStyle = hot ? accent : ink;
           ctx.beginPath();
           ctx.arc(gx + ox, gy + oy, 1 + fall * 1.3, 0, Math.PI * 2);

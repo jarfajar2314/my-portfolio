@@ -7,14 +7,17 @@ import { skillGroups } from "@/data/skills";
 import { getFeaturedProjects } from "@/data/projects";
 import { getOpenSourceRepos } from "@/lib/github";
 import ProjectCard from "@/components/ProjectCard";
-import ExperienceTimeline from "@/components/ExperienceTimeline";
+import ExperienceStage from "@/components/ExperienceStage";
 import OpenSourceGrid from "@/components/OpenSourceGrid";
 import CopyEmailButton from "@/components/CopyEmailButton";
 import ScrollReveal from "@/components/ScrollReveal";
 import HeroShell from "@/components/hero/HeroShell";
 import HeroTitle from "@/components/hero/HeroTitle";
+import HeroAboutStage from "@/components/hero/HeroAboutStage";
+import StageItem from "@/components/hero/StageItem";
+import SectionDots from "@/components/SectionDots";
 import MagneticButton from "@/components/hero/MagneticButton";
-import SpotlightCard from "@/components/SpotlightCard";
+import StackShowcase from "@/components/StackShowcase";
 
 export default async function Home() {
   const featuredProjects = getFeaturedProjects();
@@ -22,15 +25,16 @@ export default async function Home() {
 
   return (
     <main className="flex-1">
+      <SectionDots />
       {/* Hero */}
-      <HeroShell>
+      <HeroAboutStage hero={<HeroShell>
         <div>
           <div className="max-w-3xl">
             <p className="font-mono text-[11px] uppercase tracking-wider text-accent sm:text-xs sm:tracking-widest animate-fade-in-up">
               {profile.role}
             </p>
 
-            <HeroTitle className="mt-4 font-display text-[2.15rem] leading-[1.08] font-extrabold tracking-tight text-ink sm:mt-5 sm:text-5xl md:text-6xl lg:text-7xl lg:leading-[1.04]">
+            <HeroTitle className="mt-4 font-display text-[1.9rem] leading-[1.12] font-extrabold tracking-tight text-ink sm:mt-5 sm:text-5xl md:text-6xl lg:text-7xl lg:leading-[1.04]">
               {profile.headline}
             </HeroTitle>
 
@@ -38,7 +42,7 @@ export default async function Home() {
               {profile.subheadline}
             </p>
 
-            <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center animate-fade-in-up animation-delay-300">
+            <div className="mt-7 flex flex-col gap-4 sm:gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center animate-fade-in-up animation-delay-300">
               <MagneticButton className="w-full sm:inline-block sm:w-auto">
                 <Link
                   href="/work"
@@ -67,12 +71,12 @@ export default async function Home() {
               </MagneticButton>
             </div>
 
-            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-6 font-mono text-xs text-ink-muted">
+            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-line pt-6 font-mono text-xs text-ink-muted">
               <a
                 href={profile.socials.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 transition-colors hover:text-ink"
+                className="inline-flex min-h-[44px] items-center gap-1 transition-colors hover:text-ink"
               >
                 GitHub
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -81,47 +85,40 @@ export default async function Home() {
                 href={profile.socials.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 transition-colors hover:text-ink"
+                className="inline-flex min-h-[44px] items-center gap-1 transition-colors hover:text-ink"
               >
                 LinkedIn
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
               <a
                 href={`mailto:${profile.email}`}
-                className="inline-flex items-center gap-1 transition-colors hover:text-ink"
+                className="inline-flex min-h-[44px] items-center gap-1 transition-colors hover:text-ink"
               >
                 {profile.email}
               </a>
             </div>
           </div>
         </div>
-      </HeroShell>
+      </HeroShell>} about={
 
-      {/* About & Tech Stack */}
-      <section
-        id="about"
-        className="border-t border-line bg-surface/50 py-16 md:py-24"
-      >
-        <div className="mx-auto max-w-5xl px-5 md:px-8">
-          <ScrollReveal>
-            <div className="grid grid-cols-1 items-end gap-10 md:grid-cols-12 md:gap-12">
+      <div className="mx-auto w-full max-w-5xl px-5 md:px-8"><div className="grid grid-cols-1 items-end gap-10 md:grid-cols-12 md:gap-12">
               <div className="relative mx-auto w-full max-w-[260px] sm:max-w-xs md:col-span-5 md:max-w-none">
-                <FloatingPortrait alt={`Portrait of ${profile.fullName}`} />
+                <StageItem start={0.35} end={0.8} delay={0.05} x={-72} y={0}><FloatingPortrait alt={`Portrait of ${profile.fullName}`} /></StageItem>
               </div>
               <div className="md:col-span-7">
-                <p className="font-mono text-xs uppercase tracking-widest text-accent">
+                <StageItem start={0.42} end={0.68} delay={0.2} y={24}><p className="font-mono text-xs uppercase tracking-widest text-accent">
                   About
-                </p>
-                <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+                </p></StageItem>
+                <StageItem start={0.48} end={0.76} delay={0.3} y={32}><h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
                   Pragmatic engineering built for real operational workloads.
-                </h2>
+                </h2></StageItem>
                 <div className="mt-5 space-y-4 text-sm leading-relaxed text-ink-muted sm:text-base">
-                  {profile.about.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
+                  {profile.about.map((paragraph, i) => (
+                    <StageItem key={paragraph} start={0.54 + i * 0.06} end={0.82 + i * 0.06} delay={0.45 + i * 0.15} y={28}><p>{paragraph}</p></StageItem>
                   ))}
                 </div>
 
-                <dl className="mt-8 grid grid-cols-1 gap-4 border-t border-line pt-6 sm:grid-cols-2">
+                <StageItem start={0.68} end={0.98} delay={0.8} y={28}><dl className="mt-8 grid grid-cols-1 gap-4 border-t border-line pt-6 sm:grid-cols-2">
                   {profile.quickFacts.map((fact) => (
                     <div key={fact.label}>
                       <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-subtle">
@@ -132,70 +129,19 @@ export default async function Home() {
                       </dd>
                     </div>
                   ))}
-                </dl>
+                </dl></StageItem>
               </div>
-            </div>
-
-            <div className="mt-16">
-              <p className="font-mono text-xs uppercase tracking-widest text-accent">
-                Core Stack
-              </p>
-              <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {skillGroups.map((group) => (
-                  <SpotlightCard
-                    key={group.category}
-                    className="rounded-xl border border-line bg-surface p-5 transition-colors hover:border-line-strong"
-                  >
-                    <div className="relative z-10">
-                      <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-ink">
-                        {group.category}
-                      </h3>
-                      <div className="mt-3 flex flex-wrap gap-1.5">
-                        {group.items.map((skill) => (
-                          <span
-                            key={skill}
-                            className="rounded-md border border-line bg-surface-subtle px-2 py-0.5 font-mono text-[11px] text-ink-muted"
-                          >
-                            {skill}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </SpotlightCard>
-                ))}
-              </div>
-            </div>
-          </ScrollReveal>
-        </div>
+            </div></div>} stack={<><div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(color-mix(in_srgb,var(--fg)_14%,transparent)_1px,transparent_1px)] bg-[length:22px_22px] [mask-image:radial-gradient(ellipse_70%_70%_at_75%_50%,black,transparent)]" /><div className="relative mx-auto w-full max-w-5xl px-5 md:px-8"><StackShowcase groups={skillGroups} /></div></>} />
+      {/* Experience */}
+      <section id="experience" className="border-t border-line scroll-mt-16">
+        <ExperienceStage />
       </section>
 
-      {/* Experience */}
-      <section id="experience" className="border-t border-line py-16 md:py-24">
+      {/* Education & credentials */}
+      <section id="credentials" className="border-t border-line bg-surface/50 snap-section py-16 md:py-24">
         <div className="mx-auto max-w-5xl px-5 md:px-8">
-          <ScrollReveal>
-            <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="font-mono text-xs uppercase tracking-widest text-accent">
-                  Experience
-                </p>
-                <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-                  Work History
-                </h2>
-              </div>
-              <a
-                href={profile.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted transition-colors hover:text-accent"
-              >
-                Full CV (PDF)
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            </div>
-            <ExperienceTimeline />
-
-            {/* Education & Credentials */}
-            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-12">
+          <ScrollReveal repeat>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
               <div className="rounded-xl border border-line bg-surface p-6 md:col-span-5">
                 <p className="font-mono text-xs uppercase tracking-widest text-accent">
                   Education
@@ -228,6 +174,7 @@ export default async function Home() {
                 </ul>
               </div>
             </div>
+          
           </ScrollReveal>
         </div>
       </section>
@@ -235,10 +182,10 @@ export default async function Home() {
       {/* Selected Projects */}
       <section
         id="work"
-        className="border-t border-line bg-surface/50 py-16 md:py-24"
+        className="border-t border-line bg-surface/50 snap-section py-16 md:py-24"
       >
         <div className="mx-auto max-w-5xl px-5 md:px-8">
-          <ScrollReveal>
+          <ScrollReveal repeat>
             <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="font-mono text-xs uppercase tracking-widest text-accent">
@@ -271,9 +218,9 @@ export default async function Home() {
       </section>
 
       {/* Open Source */}
-      <section id="open-source" className="border-t border-line py-16 md:py-24">
+      <section id="open-source" className="border-t border-line snap-section py-16 md:py-24">
         <div className="mx-auto max-w-5xl px-5 md:px-8">
-          <ScrollReveal>
+          <ScrollReveal repeat>
             <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="font-mono text-xs uppercase tracking-widest text-accent">
@@ -301,10 +248,10 @@ export default async function Home() {
       {/* Contact */}
       <section
         id="contact"
-        className="border-t border-line bg-surface/50 py-16 md:py-24"
+        className="border-t border-line bg-surface/50 snap-section py-16 md:py-24"
       >
         <div className="mx-auto max-w-5xl px-5 md:px-8">
-          <ScrollReveal>
+          <ScrollReveal repeat>
             <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8 md:p-12">
               <div className="max-w-2xl">
                 <p className="font-mono text-xs uppercase tracking-widest text-accent">

@@ -143,3 +143,24 @@ body {
   padding: 0 0.08em 0.2em;
   margin: 0 -0.08em -0.2em;
 }
+
+/* Homepage slide-style scrolling (class toggled by SectionDots) */
+html.snap-home {
+  scroll-snap-type: y proximity;
+  scroll-padding-top: 4rem;
+}
+.snap-section {
+  display: flex;
+  align-items: center;
+  min-height: calc(100svh - 4rem);
+  scroll-snap-align: start;
+  scroll-margin-top: 4rem;
+}
+.snap-section > div {
+  width: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.snap-home {
+    scroll-snap-type: none;
+  }
+}

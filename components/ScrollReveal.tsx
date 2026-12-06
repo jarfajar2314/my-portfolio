@@ -6,18 +6,22 @@
  * Used to wrap the content of every section on /, /work and /work/[slug].
  */
 import React from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 
 interface ScrollRevealProps {
   children: React.ReactNode;
   className?: string;
+  /** Replay the animation every time the section re-enters view (homepage slides). */
+  repeat?: boolean;
 }
 
 export default function ScrollReveal({
   children,
   className = "",
+  repeat = false,
 }: ScrollRevealProps) {
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionSafe();
 
   if (reduced) return <div className={className}>{children}</div>;
 
@@ -26,7 +30,7 @@ export default function ScrollReveal({
       className={className}
       initial={{ opacity: 0, y: 32, filter: "blur(4px)" }}
       whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      viewport={{ once: true, amount: "some" }}
+      viewport={{ once: !repeat, amount: "some", margin: "0px 0px -48px 0px" }}
       transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}

@@ -8,13 +8,14 @@ import { useRef } from "react";
 import FieldCanvas from "./FieldCanvas";
 import CustomCursor from "./CustomCursor";
 
-export default function HeroShell({ children }: { children: React.ReactNode }) {
+export default function HeroShell({ children, id }: { children: React.ReactNode; id?: string }) {
   const ref = useRef<HTMLElement>(null);
 
   return (
     <section
+      id={id}
       ref={ref}
-      className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden"
+      className="relative snap-start scroll-mt-16 flex min-h-[calc(100svh-4rem)] items-center overflow-hidden"
     >
       <FieldCanvas />
       <div
