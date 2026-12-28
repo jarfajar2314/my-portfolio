@@ -53,12 +53,12 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
   return (
     <main className="flex-1">
-      <article className="mx-auto max-w-4xl px-5 pt-12 pb-20 md:px-8 md:pt-16 md:pb-24">
+      <article className="mx-auto max-w-4xl px-6 pt-12 pb-20 md:px-8 md:pt-16 md:pb-24">
         <Link
           href="/work"
-          className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted transition-colors hover:text-ink"
+          className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          <ArrowLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
           Back to all work
         </Link>
 
@@ -67,12 +67,12 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-ink-subtle">
             <span>{project.category}</span>
             <span>·</span>
-            <span>{project.year}</span>
+            <span className="tabular-nums">{project.year}</span>
             <span>·</span>
             <span>{project.role}</span>
           </div>
 
-          <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl md:text-5xl">
+          <h1 className="mt-3 font-display text-3xl font-medium tracking-[-0.025em] text-ink sm:text-4xl md:text-5xl">
             {project.title}
           </h1>
 
@@ -80,7 +80,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             {project.tagline}
           </p>
 
-          <div className="mt-6 flex flex-wrap gap-1.5">
+          <div className="mt-6 flex flex-wrap gap-2">
             {project.stack.map((tech) => (
               <span
                 key={tech}
@@ -98,10 +98,10 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                   href={project.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-4 py-2 text-sm font-medium text-canvas transition-opacity hover:opacity-90"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-ink px-4 text-sm font-medium text-canvas transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
-                  View Repository
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  View repository
+                  <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                 </a>
               )}
               {project.liveUrl && (
@@ -109,15 +109,15 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-line-strong"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-line bg-surface px-4 text-sm font-medium text-ink transition-colors duration-150 hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
-                  Live Demo
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  Live demo
+                  <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                 </a>
               )}
               {project.ndaNote && (
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-subtle px-3 py-1.5 font-mono text-xs text-ink-muted">
-                  <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-subtle px-3 py-2 font-mono text-xs text-ink-muted">
+                  <Lock className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                   {project.ndaNote}
                 </span>
               )}
@@ -134,11 +134,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
               imageFit={project.imageFit}
             />
           ) : project.imageSrc ? (
-            <div
-              className={`overflow-hidden rounded-2xl border border-line ${
-                project.imageFit === "contain" ? "bg-[#1b1c20]" : "bg-surface-subtle"
-              }`}
-            >
+            <div className="overflow-hidden rounded-xl border border-line bg-surface-subtle">
               <div className="relative aspect-video w-full">
                 <Image
                   src={project.imageSrc}
@@ -156,14 +152,14 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
               </div>
             </div>
           ) : (
-            <div className="overflow-hidden rounded-2xl border border-line bg-surface-subtle">
+            <div className="overflow-hidden rounded-xl border border-line bg-surface-subtle">
               <div className="flex items-center justify-between p-8 md:p-10">
                 <div className="flex items-center gap-4">
-                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-line bg-surface text-accent">
-                    <Terminal className="h-6 w-6" aria-hidden="true" />
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-lg border border-line bg-surface text-ink-muted">
+                    <Terminal className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="font-mono text-sm font-semibold text-ink">
+                    <p className="font-mono text-sm font-medium text-ink">
                       {project.title}
                     </p>
                     <p className="font-mono text-xs text-ink-muted">
@@ -179,8 +175,8 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         {/* Case Study Body */}
         <div className="mt-12 space-y-12">
           <ScrollReveal>
-            <h2 className="font-mono text-xs uppercase tracking-widest text-accent">
-              01 · Overview & Problem
+            <h2 className="font-mono text-xs tabular-nums text-accent">
+              01 · Overview & problem
             </h2>
             <p className="mt-3 text-base leading-relaxed text-ink">
               {project.summary}
@@ -191,8 +187,8 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           </ScrollReveal>
 
           <ScrollReveal className="border-t border-line pt-10">
-            <h2 className="font-mono text-xs uppercase tracking-widest text-accent">
-              02 · Architecture & Key Decisions
+            <h2 className="font-mono text-xs tabular-nums text-accent">
+              02 · Architecture & key decisions
             </h2>
             <ul className="mt-4 space-y-3 text-sm leading-relaxed text-ink-muted sm:text-base">
               {project.architecture.map((item) => (
@@ -208,8 +204,8 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           </ScrollReveal>
 
           <ScrollReveal className="border-t border-line pt-10">
-            <h2 className="font-mono text-xs uppercase tracking-widest text-accent">
-              03 · Engineering Highlights
+            <h2 className="font-mono text-xs tabular-nums text-accent">
+              03 · Engineering highlights
             </h2>
             <ul className="mt-4 space-y-3 text-sm leading-relaxed text-ink-muted sm:text-base">
               {project.highlights.map((item) => (
@@ -225,10 +221,10 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           </ScrollReveal>
 
           <ScrollReveal className="border-t border-line pt-10">
-            <h2 className="font-mono text-xs uppercase tracking-widest text-accent">
-              04 · Outcome & Impact
+            <h2 className="font-mono text-xs tabular-nums text-accent">
+              04 · Outcome & impact
             </h2>
-            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {project.impact.map((item) => (
                 <div
                   key={item}
@@ -249,13 +245,13 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           {prevProject ? (
             <Link
               href={`/work/${prevProject.slug}`}
-              className="group flex flex-col rounded-xl border border-line bg-surface p-5 transition-colors hover:border-line-strong"
+              className="group flex flex-col rounded-xl border border-line bg-surface p-5 transition-colors duration-150 hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <span className="inline-flex items-center gap-1 font-mono text-xs text-ink-subtle">
-                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                <ArrowLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                 Previous
               </span>
-              <span className="mt-1.5 font-display text-base font-bold text-ink transition-colors group-hover:text-accent">
+              <span className="mt-1.5 font-display text-base font-medium text-ink transition-colors duration-150 group-hover:text-accent">
                 {prevProject.title}
               </span>
             </Link>
@@ -266,13 +262,13 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           {nextProject ? (
             <Link
               href={`/work/${nextProject.slug}`}
-              className="group flex flex-col items-end rounded-xl border border-line bg-surface p-5 text-right transition-colors hover:border-line-strong"
+              className="group flex flex-col items-end rounded-xl border border-line bg-surface p-5 text-right transition-colors duration-150 hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <span className="inline-flex items-center gap-1 font-mono text-xs text-ink-subtle">
                 Next
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               </span>
-              <span className="mt-1.5 font-display text-base font-bold text-ink transition-colors group-hover:text-accent">
+              <span className="mt-1.5 font-display text-base font-medium text-ink transition-colors duration-150 group-hover:text-accent">
                 {nextProject.title}
               </span>
             </Link>

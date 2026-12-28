@@ -65,12 +65,8 @@ export default function ProjectGallery({
   return (
     <div className="space-y-3">
       {/* Main Preview */}
-      <div className="overflow-hidden rounded-2xl border border-line bg-surface">
-        <div
-          className={`group relative aspect-video w-full overflow-hidden ${
-            isContain ? "bg-[#1b1c20]" : "bg-surface-subtle"
-          }`}
-        >
+      <div className="overflow-hidden rounded-xl border border-line bg-surface">
+        <div className="group relative aspect-video w-full overflow-hidden bg-surface-subtle">
           <button
             type="button"
             onClick={() => setLightboxOpen(true)}
@@ -85,14 +81,14 @@ export default function ProjectGallery({
               priority={activeIndex === 0}
               unoptimized={activeItem.src.endsWith(".gif")}
               sizes="(max-width: 896px) 100vw, 896px"
-              className={`transition-transform duration-300 group-hover:scale-[1.01] ${
+              className={
                 isContain
                   ? "object-contain object-center p-2"
                   : "object-cover object-top"
-              }`}
+              }
             />
-            <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-black/70 px-2.5 py-1.5 font-mono text-[11px] text-white opacity-90 backdrop-blur-sm transition-opacity group-hover:opacity-100">
-              <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-black/70 px-2.5 py-1.5 font-mono text-xs text-white opacity-90 backdrop-blur-sm transition-opacity duration-150 group-hover:opacity-100">
+              <Maximize2 className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               Expand
             </span>
           </button>
@@ -103,17 +99,17 @@ export default function ProjectGallery({
                 type="button"
                 onClick={goPrev}
                 aria-label="Previous screenshot"
-                className="absolute top-1/2 left-3 -translate-y-1/2 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/65 text-white opacity-0 backdrop-blur-sm transition-all hover:bg-black/85 focus-visible:opacity-100 group-hover:opacity-100"
+                className="absolute top-1/2 left-3 -translate-y-1/2 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/15 bg-black/65 text-white opacity-0 backdrop-blur-sm transition-[opacity,background-color] duration-150 hover:bg-black/85 focus-visible:opacity-100 group-hover:opacity-100"
               >
-                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                <ChevronLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               </button>
               <button
                 type="button"
                 onClick={goNext}
                 aria-label="Next screenshot"
-                className="absolute top-1/2 right-3 -translate-y-1/2 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/65 text-white opacity-0 backdrop-blur-sm transition-all hover:bg-black/85 focus-visible:opacity-100 group-hover:opacity-100"
+                className="absolute top-1/2 right-3 -translate-y-1/2 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/15 bg-black/65 text-white opacity-0 backdrop-blur-sm transition-[opacity,background-color] duration-150 hover:bg-black/85 focus-visible:opacity-100 group-hover:opacity-100"
               >
-                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                <ChevronRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               </button>
             </>
           )}
@@ -125,15 +121,15 @@ export default function ProjectGallery({
             {activeItem.caption}
           </p>
           <div className="flex shrink-0 items-center gap-3">
-            <span className="font-mono text-xs text-ink-subtle">
+            <span className="font-mono text-xs tabular-nums text-ink-subtle">
               {counterLabel}
             </span>
             <button
               type="button"
               onClick={() => setLightboxOpen(true)}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-line bg-surface-subtle px-2.5 py-1 font-mono text-[11px] text-ink-muted transition-colors hover:border-line-strong hover:text-ink"
+              className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-line bg-surface-subtle px-2.5 font-mono text-xs text-ink-muted transition-colors duration-150 hover:border-line-strong hover:text-ink"
             >
-              <Maximize2 className="h-3 w-3" aria-hidden="true" />
+              <Maximize2 className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               Fullscreen
             </button>
           </div>
@@ -157,9 +153,7 @@ export default function ProjectGallery({
                 aria-selected={isActive}
                 aria-label={`View screenshot ${index + 1}: ${item.caption}`}
                 onClick={() => setActiveIndex(index)}
-                className={`group relative aspect-video overflow-hidden rounded-lg border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                  isContain ? "bg-[#1b1c20]" : "bg-surface-subtle"
-                } ${
+                className={`group relative aspect-video overflow-hidden rounded-lg border bg-surface-subtle transition-[border-color,opacity] duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                   isActive
                     ? "border-accent ring-2 ring-accent/25"
                     : "border-line opacity-70 hover:border-line-strong hover:opacity-100"
@@ -198,7 +192,7 @@ export default function ProjectGallery({
           >
             {/* Top Bar */}
             <div className="flex items-center justify-between gap-4 text-white">
-              <div className="flex items-center gap-3 font-mono text-xs text-zinc-300">
+              <div className="flex items-center gap-3 font-mono text-xs tabular-nums text-zinc-300">
                 <span>{counterLabel}</span>
                 <span className="hidden text-zinc-500 sm:inline">·</span>
                 <span className="hidden truncate text-zinc-300 sm:inline">
@@ -209,9 +203,9 @@ export default function ProjectGallery({
                 type="button"
                 onClick={() => setLightboxOpen(false)}
                 aria-label="Close fullscreen preview"
-                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/15 bg-white/10 text-white transition-colors hover:bg-white/20"
+                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/15 bg-white/10 text-white transition-colors duration-150 hover:bg-white/20"
               >
-                <X className="h-4 w-4" aria-hidden="true" />
+                <X className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               </button>
             </div>
 
@@ -233,17 +227,17 @@ export default function ProjectGallery({
                     type="button"
                     onClick={goPrev}
                     aria-label="Previous screenshot"
-                    className="absolute top-1/2 left-3 -translate-y-1/2 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/70 text-white transition-colors hover:bg-black/90"
+                    className="absolute top-1/2 left-3 -translate-y-1/2 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-white/15 bg-black/70 text-white transition-colors duration-150 hover:bg-black/90"
                   >
-                    <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                    <ChevronLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                   </button>
                   <button
                     type="button"
                     onClick={goNext}
                     aria-label="Next screenshot"
-                    className="absolute top-1/2 right-3 -translate-y-1/2 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/70 text-white transition-colors hover:bg-black/90"
+                    className="absolute top-1/2 right-3 -translate-y-1/2 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-white/15 bg-black/70 text-white transition-colors duration-150 hover:bg-black/90"
                   >
-                    <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                    <ChevronRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                   </button>
                 </>
               )}

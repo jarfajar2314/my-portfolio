@@ -28,16 +28,16 @@ export default function CopyEmailButton({
     <button
       type="button"
       onClick={handleCopy}
-      className={`inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2.5 font-mono text-xs text-ink transition-colors hover:border-line-strong hover:bg-surface-subtle cursor-pointer ${className}`}
+      className={`inline-flex h-10 items-center gap-2 rounded-lg border border-line bg-surface px-4 font-mono text-xs text-ink transition-colors duration-150 hover:border-line-strong hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer ${className}`}
     >
       {copied ? (
         <>
-          <Check className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
-          <span>Copied!</span>
+          <Check className="h-4 w-4 text-positive" strokeWidth={1.5} aria-hidden="true" />
+          <span>Copied</span>
         </>
       ) : (
         <>
-          <Copy className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
+          <Copy className="h-4 w-4 text-ink-muted" strokeWidth={1.5} aria-hidden="true" />
           <span>{email}</span>
         </>
       )}

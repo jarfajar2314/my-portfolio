@@ -45,7 +45,7 @@ export default function WorkGrid({ projects }: WorkGridProps) {
               role="tab"
               aria-selected={isSelected}
               onClick={() => setActiveFilter(filter.value)}
-              className={`inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-lg border px-3.5 py-2 text-sm font-medium transition-colors cursor-pointer sm:min-h-0 ${
+              className={`inline-flex h-10 shrink-0 items-center gap-2 rounded-lg border px-3.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer sm:h-9 ${
                 isSelected
                   ? "border-ink bg-ink text-canvas"
                   : "border-line bg-surface text-ink-muted hover:border-line-strong hover:text-ink"
@@ -53,7 +53,7 @@ export default function WorkGrid({ projects }: WorkGridProps) {
             >
               <span>{filter.label}</span>
               <span
-                className={`font-mono text-xs ${
+                className={`font-mono text-xs tabular-nums ${
                   isSelected ? "opacity-75" : "text-ink-subtle"
                 }`}
               >

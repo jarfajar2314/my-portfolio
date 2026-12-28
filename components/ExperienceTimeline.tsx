@@ -10,14 +10,14 @@ export default function ExperienceTimeline() {
           className="grid grid-cols-1 gap-4 py-8 md:grid-cols-12 md:gap-8"
         >
           <div className="md:col-span-4">
-            <p className="font-mono text-xs uppercase tracking-wider text-ink-subtle">
+            <p className="font-mono text-xs tabular-nums text-ink-subtle">
               {item.period}
             </p>
-            <h3 className="mt-1.5 font-display text-base font-bold text-ink">
+            <h3 className="mt-2 font-display text-base font-medium text-ink">
               {item.role}
             </h3>
             {item.previousRole && (
-              <p className="mt-0.5 font-mono text-[11px] text-ink-subtle">
+              <p className="mt-1 font-mono text-xs text-ink-subtle">
                 Previously: {item.previousRole}
               </p>
             )}
@@ -31,7 +31,7 @@ export default function ExperienceTimeline() {
             <p className="text-sm leading-relaxed text-ink-muted">
               {item.summary}
             </p>
-            <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-ink-muted">
+            <ul className="mt-4 space-y-2 text-sm leading-relaxed text-ink-muted">
               {item.highlights.map((point) => (
                 <li key={point} className="flex gap-2.5">
                   <span
@@ -42,11 +42,11 @@ export default function ExperienceTimeline() {
                 </li>
               ))}
             </ul>
-            <div className="mt-5 flex flex-wrap gap-1.5">
+            <div className="mt-5 flex flex-wrap gap-2">
               {item.stack.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-md border border-line bg-surface-subtle px-2.5 py-0.5 font-mono text-[11px] text-ink-muted"
+                  className="rounded-md border border-line bg-surface-subtle px-2.5 py-1 font-mono text-xs text-ink-muted"
                 >
                   {tech}
                 </span>

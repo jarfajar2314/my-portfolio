@@ -2,7 +2,7 @@ export const profile = {
   name: "Fajar Yusuf",
   fullName: "Muhammad Fajar Yusuf Firdaus",
   role: "Software Engineer · Full-Stack & Systems",
-  headline: "Engineering reliable systems from industrial telemetry to modern web.",
+  headline: "Engineering reliable systems from industrial telemetry to modern web",
   subheadline:
     "I build enterprise web apps, dashboards, and data pipelines for energy, government, and industrial clients.",
   location: "Bandung, Indonesia (UTC+7)",

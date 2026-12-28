@@ -3,33 +3,35 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #fafafa;
+  --bg: #f6f7f9;
   --surface: #ffffff;
-  --surface-subtle: #f4f4f5;
-  --fg: #111113;
-  --fg-muted: #52525b;
-  --fg-subtle: #71717a;
-  --border: #e4e4e7;
-  --border-strong: #d4d4d8;
+  --surface-subtle: #edf0f4;
+  --fg: #11161f;
+  --fg-muted: #4a5568;
+  --fg-subtle: #647084;
+  --border: color-mix(in srgb, var(--fg) 9%, transparent);
+  --border-strong: color-mix(in srgb, var(--fg) 18%, transparent);
   --accent: #0f766e;
   --accent-fg: #ffffff;
-  --accent-soft: rgba(15, 118, 110, 0.08);
-  --spotlight: rgba(15, 118, 110, 0.09);
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
+  --positive: #16a34a;
+  --negative: #dc2626;
 }
 
 .dark {
-  --bg: #09090b;
-  --surface: #121215;
-  --surface-subtle: #18181b;
-  --fg: #f4f4f5;
-  --fg-muted: #a1a1aa;
-  --fg-subtle: #71717a;
-  --border: #27272a;
-  --border-strong: #3f3f46;
+  --bg: #0c0e13;
+  --surface: #12151d;
+  --surface-subtle: #1a1f2b;
+  --fg: #eef0f5;
+  --fg-muted: #a0a8b8;
+  --fg-subtle: #7c8599;
+  --border: color-mix(in srgb, var(--fg) 8%, transparent);
+  --border-strong: color-mix(in srgb, var(--fg) 16%, transparent);
   --accent: #2dd4bf;
-  --accent-fg: #09090b;
-  --accent-soft: rgba(45, 212, 191, 0.14);
-  --spotlight: rgba(45, 212, 191, 0.14);
+  --accent-fg: #0c0e13;
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --positive: #4cc38a;
+  --negative: #e5484d;
 }
 
 @theme inline {
@@ -44,17 +46,19 @@
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
   --color-accent-soft: var(--accent-soft);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-ibm-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-ibm-plex-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 
-  --animate-fade-in-up: fade-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-fade-in-up: fade-in-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 
   @keyframes fade-in-up {
     from {
       opacity: 0;
-      transform: translateY(16px);
+      transform: translateY(10px);
     }
     to {
       opacity: 1;
@@ -70,97 +74,27 @@ html {
 body {
   background-color: var(--bg);
   color: var(--fg);
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-}
-
-/* Interactive cursor spotlight surface */
-.spotlight-card {
-  position: relative;
-}
-
-.spotlight-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 250ms ease;
-  background: radial-gradient(
-    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    var(--spotlight),
-    transparent 65%
-  );
-  z-index: 1;
-}
-
-.spotlight-card:hover::before {
-  opacity: 1;
 }
 
 .animation-delay-100 {
-  animation-delay: 100ms;
+  animation-delay: 80ms;
 }
 
 .animation-delay-200 {
-  animation-delay: 200ms;
+  animation-delay: 140ms;
 }
 
 .animation-delay-300 {
-  animation-delay: 300ms;
-}
-
-@keyframes signal-flow {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(200%);
-  }
-}
-
-.animate-signal-flow {
-  animation: signal-flow 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: 200ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-fade-in-up,
-  .animate-signal-flow {
+  .animate-fade-in-up {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
-  }
-  .spotlight-card::before {
-    display: none;
-  }
-}
-
-/* Hero title mask: room for descenders and side bearings while words rise in */
-.hero-mask {
-  padding: 0 0.08em 0.2em;
-  margin: 0 -0.08em -0.2em;
-}
-
-/* Homepage slide-style scrolling (class toggled by SectionDots) */
-html.snap-home {
-  scroll-snap-type: y proximity;
-  scroll-padding-top: 4rem;
-}
-.snap-section {
-  display: flex;
-  align-items: center;
-  min-height: calc(100svh - 4rem);
-  scroll-snap-align: start;
-  scroll-margin-top: 4rem;
-}
-.snap-section > div {
-  width: 100%;
-}
-@media (prefers-reduced-motion: reduce) {
-  html.snap-home {
-    scroll-snap-type: none;
   }
 }
