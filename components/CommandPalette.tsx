@@ -21,7 +21,7 @@ interface CommandItem {
   label: string;
   group: "Navigation" | "Case Studies" | "Actions";
   keywords: string;
-  icon: React.ComponentType<{ className?: string }>;
+  icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
   run: () => void;
 }
 
@@ -234,10 +234,10 @@ export default function CommandPalette() {
         >
           <div
             onClick={(event) => event.stopPropagation()}
-            className="w-full max-w-lg overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl"
+            className="w-full max-w-lg overflow-hidden rounded-xl border border-line bg-surface shadow-lg"
           >
             <div className="flex items-center gap-3 border-b border-line px-4 py-3">
-              <Search className="h-4 w-4 text-ink-subtle" aria-hidden="true" />
+              <Search className="h-4 w-4 text-ink-subtle" strokeWidth={1.5} aria-hidden="true" />
               <input
                 ref={inputRef}
                 type="text"
@@ -247,23 +247,23 @@ export default function CommandPalette() {
                   setSelectedIndex(0);
                 }}
                 onKeyDown={handleInputKeyDown}
-                placeholder="Search pages, case studies, or actions..."
+                placeholder="Search"
                 className="w-full bg-transparent text-sm text-ink placeholder:text-ink-subtle focus:outline-none"
               />
               <button
                 type="button"
                 onClick={closePalette}
                 aria-label="Close command palette"
-                className="rounded-md p-1 text-ink-subtle hover:bg-surface-subtle hover:text-ink cursor-pointer"
+                className="rounded-md p-1 text-ink-subtle transition-colors duration-150 hover:bg-surface-subtle hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer"
               >
-                <X className="h-4 w-4" aria-hidden="true" />
+                <X className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               </button>
             </div>
 
             <div className="max-h-80 overflow-y-auto p-2">
               {filtered.length === 0 ? (
                 <p className="px-3 py-8 text-center font-mono text-xs text-ink-subtle">
-                  No matching commands.
+                  No matching commands
                 </p>
               ) : (
                 filtered.map((item, index) => {
@@ -276,7 +276,7 @@ export default function CommandPalette() {
                       type="button"
                       onMouseEnter={() => setSelectedIndex(index)}
                       onClick={item.run}
-                      className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm transition-colors cursor-pointer ${
+                      className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm transition-colors duration-150 cursor-pointer ${
                         isSelected
                           ? "bg-accent-soft text-ink"
                           : "text-ink-muted hover:bg-surface-subtle hover:text-ink"
@@ -284,13 +284,14 @@ export default function CommandPalette() {
                     >
                       <span className="flex items-center gap-2.5">
                         <Icon
+                          strokeWidth={1.5}
                           className={`h-4 w-4 ${
                             isSelected ? "text-accent" : "text-ink-subtle"
                           }`}
                         />
                         <span>{item.label}</span>
                       </span>
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-ink-subtle">
+                      <span className="font-mono text-xs text-ink-subtle">
                         {item.group}
                       </span>
                     </button>
@@ -299,9 +300,9 @@ export default function CommandPalette() {
               )}
             </div>
 
-            <div className="flex items-center justify-between border-t border-line bg-surface-subtle/50 px-4 py-2 font-mono text-[11px] text-ink-subtle">
+            <div className="flex items-center justify-between border-t border-line bg-surface-subtle/50 px-4 py-2 font-mono text-xs text-ink-subtle">
               <span>↑↓ navigate · ↵ select</span>
-              <span>ESC close</span>
+              <span>Esc close</span>
             </div>
           </div>
         </div>
